@@ -12,6 +12,7 @@ $callback	= $MyRequest->getRequest('callback');
 $data = $MyFlashMessage->getResponse();
 $adminForm = new frankyForm("frmfranky");
 $modulo_bd = array();
+$version = getCoreConfig("base/debug/cacheversion");
 
 $OrganosCorporales  = new ORGANOS();
 $organosEntity  = new organosEntity();
@@ -56,7 +57,7 @@ $js_files = array();
 foreach($modulos as $modulo)
 {
     $js_excluir[] = $modulo.".js";
-    $files = $File->getFiles(PROJECT_DIR."/modulos/$modulo/web/js/","file");
+    $files = $File->getFiles(PROJECT_DIR."/public/static/$version/$modulo/web/js/","file");
 
     if(count($files) > 0)
     {
@@ -83,7 +84,7 @@ foreach($modulos as $modulo)
 $css_files = array();
 
 
-$files = $File->getFiles(PROJECT_DIR."/modulos/".$MyConfigure->getPathSite()."/web/css/","file");
+$files = $File->getFiles(PROJECT_DIR."/public/static/$version/".$MyConfigure->getPathSite()."/web/css/","file");
 if(count($files) > 0)
 {
     foreach($files as $file)
